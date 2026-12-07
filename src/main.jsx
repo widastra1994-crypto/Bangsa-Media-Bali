@@ -9,6 +9,8 @@ import { initialAuthLinkType } from './lib/supabaseClient'
 import PortalPage from './pages/PortalPage.jsx'
 import InvoicePublicPage from './pages/InvoicePublicPage.jsx'
 import QuotationPublicPage from './pages/QuotationPublicPage.jsx'
+import AppLauncher from './pages/AppLauncher.jsx'
+import { initPwa } from './lib/pwa'
 import AboutPage from './pages/AboutPage.jsx'
 import PricingOverviewPage from './pages/PricingOverviewPage.jsx'
 import PricingPage from './pages/PricingPage.jsx'
@@ -33,6 +35,8 @@ function AuthLinkRedirect() {
   return null
 }
 
+initPwa()
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <ContentProvider>
@@ -48,6 +52,7 @@ createRoot(document.getElementById('root')).render(
             <Route path="/portofolio/:slug" element={<PortfolioDetailPage />} />
             <Route path="/blog" element={<BlogListPage />} />
             <Route path="/blog/:slug" element={<BlogPostPage />} />
+            <Route path="/app" element={<AppLauncher />} />
             <Route path="/admin" element={<AdminApp />} />
             <Route path="/admin/set-password" element={<SetPasswordPage />} />
             <Route path="/portal" element={<PortalPage />} />

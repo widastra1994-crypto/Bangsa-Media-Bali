@@ -6,6 +6,7 @@ import MascotIcon from '../components/MascotIcon'
 import SignaturePad from '../components/SignaturePad'
 import ProjectProgress from '../components/ProjectProgress'
 import { INVOICE_ITEMS_SELECT, invoiceLineItems, invoiceOutstanding } from '../lib/invoiceUtils'
+import InstallApp from '../components/InstallApp'
 
 // Lazy-load jsPDF (lumayan besar) hanya saat tombol unduh benar-benar diklik,
 // supaya pengunjung website biasa (yang tidak pernah buka /portal) tidak ikut
@@ -221,6 +222,10 @@ function Dashboard({ session }) {
         <button type="button" onClick={logout} className="btn-secondary !px-3 !py-2 text-xs">
           <LogOut size={14} /> Keluar
         </button>
+      </div>
+
+      <div className="mt-4">
+        <InstallApp variant="banner" />
       </div>
 
       {contracts.filter((c) => c.status === 'sent').length > 0 && (
