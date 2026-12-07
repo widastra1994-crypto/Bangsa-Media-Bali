@@ -3,7 +3,7 @@
 //   kalau offline pakai salinan terakhir / halaman offline.
 // - File build (/assets/* ber-hash) & ikon: simpan di cache.
 // - Data Supabase & API tidak pernah di-cache (data keuangan harus selalu baru).
-const VERSION = 'bmb-v1'
+const VERSION = 'bmb-v2'
 const STATIC_CACHE = `${VERSION}-static`
 const PAGE_CACHE = `${VERSION}-pages`
 const OFFLINE_URL = '/offline.html'
@@ -61,4 +61,45 @@ self.addEventListener('fetch', (event) => {
       ),
     )
   }
+})
+
+// ---------------------------------------------------------------------
+// Notifikasi push (dikirim edge function push-dispatch).
+// ---------------------------------------------------------------------
+self.addEventListener('push', (event) => {
+  let data = {}
+  try {
+    data = event.data ? event.data.json() : {}
+  } catch {
+    data = { title: 'Bangsa Media Bali', body: event.data ? event.data.text() : '' }
+  }
+  const title = data.title || 'Bangsa Media Bali'
+  event.waitUntil(
+    self.registration.showNotification(title, {
+      body: data.body || '',
+      icon: '/icon-192.png',
+      badge: '/icon-maskable-192.png',
+      tag: data.tag || undefined,
+      renotify: !!data.tag,
+      data: { url: data.url || '/app' },
+    }),
+  )
+})
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close()
+  const target = new URL(event.notification.data?.url || '/app', self.location.origin).href
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+      for (const client of list) {
+        if (client.url === target && 'focus' in client) return client.focus()
+      }
+      for (const client of list) {
+        if (new URL(client.url).origin === self.location.origin && 'navigate' in client) {
+          return client.navigate(target).then((c) => (c || client).focus())
+        }
+      }
+      return self.clients.openWindow(target)
+    }),
+  )
 })

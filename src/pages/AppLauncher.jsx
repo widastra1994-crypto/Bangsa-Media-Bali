@@ -23,7 +23,7 @@ export default function AppLauncher() {
       }
       const { data: profile } = await supabase.from('profiles').select('role').eq('id', user.id).maybeSingle()
       if (!active) return
-      navigate(profile?.role ? '/admin' : '/portal', { replace: true })
+      navigate(['owner', 'admin', 'staff', 'viewer'].includes(profile?.role) ? '/admin' : '/portal', { replace: true })
     })()
     return () => {
       active = false

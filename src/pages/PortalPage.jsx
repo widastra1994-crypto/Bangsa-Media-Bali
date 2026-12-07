@@ -7,6 +7,7 @@ import SignaturePad from '../components/SignaturePad'
 import ProjectProgress from '../components/ProjectProgress'
 import { INVOICE_ITEMS_SELECT, invoiceLineItems, invoiceOutstanding } from '../lib/invoiceUtils'
 import InstallApp from '../components/InstallApp'
+import PushToggle from '../components/PushToggle'
 
 // Lazy-load jsPDF (lumayan besar) hanya saat tombol unduh benar-benar diklik,
 // supaya pengunjung website biasa (yang tidak pernah buka /portal) tidak ikut
@@ -224,8 +225,9 @@ function Dashboard({ session }) {
         </button>
       </div>
 
-      <div className="mt-4">
+      <div className="mt-4 space-y-3">
         <InstallApp variant="banner" />
+        <PushToggle />
       </div>
 
       {contracts.filter((c) => c.status === 'sent').length > 0 && (

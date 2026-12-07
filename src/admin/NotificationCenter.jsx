@@ -1,3 +1,4 @@
+import PushToggle from '../components/PushToggle'
 import { useEffect, useRef, useState } from 'react'
 import { AlertTriangle, Bell, Check, Clock, FileWarning, ScrollText, ShieldAlert, UserPlus } from 'lucide-react'
 import { supabase } from '../lib/supabaseClient'
@@ -222,6 +223,7 @@ export default function NotificationCenter({ onNavigate, allowedTabIds }) {
               )
             })}
           </div>
+          <PushToggle variant="panel" />
         </div>
       )}
     </div>

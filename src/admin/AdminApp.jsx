@@ -54,6 +54,7 @@ import MyPayslips from './payroll/MyPayslips'
 import GlobalSearch from './GlobalSearch'
 import NotificationCenter from './NotificationCenter'
 import InstallApp from '../components/InstallApp'
+import PushToggle from '../components/PushToggle'
 
 // Daftar menu, label, ikon & batas role ada di menuConfig.js; di sini hanya
 // pemetaan id menu -> komponen halamannya.
@@ -364,8 +365,11 @@ export default function AdminApp() {
         </header>
 
         <main className="admin-content mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 sm:px-6 lg:px-8">
-          <div className="mb-4 lg:hidden">
-            <InstallApp variant="banner" />
+          <div className="mb-4 space-y-3 empty:hidden">
+            <div className="lg:hidden empty:hidden">
+              <InstallApp variant="banner" />
+            </div>
+            <PushToggle variant="banner" />
           </div>
           {currentTab && (
             <p className="mb-3 flex items-center gap-2 text-[13px] font-medium text-[color:var(--muted)] sm:hidden">
