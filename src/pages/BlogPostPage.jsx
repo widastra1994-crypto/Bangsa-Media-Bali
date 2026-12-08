@@ -4,6 +4,7 @@ import { useDisplayContent } from '../context/LanguageContext'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import FloatingAssistant from '../components/FloatingAssistant'
+import { PALETTE, fun } from '../lib/funColors'
 
 function formatDate(dateStr) {
   try {
@@ -38,27 +39,28 @@ export default function BlogPostPage() {
       <Navbar />
       <main className="pb-20 pt-32 lg:pb-28 lg:pt-40">
         <article className="mx-auto max-w-3xl px-5 lg:px-8">
-          <Link to="/blog" className="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-cyan-royal">
+          <Link to="/blog" className="mb-6 inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3.5 py-1.5 text-sm font-semibold text-violet-700 shadow-sm ring-1 ring-violet-100 transition hover:-translate-x-0.5">
             <ArrowLeft size={16} /> {blog.backLabel}
           </Link>
 
           {post.tags?.length > 0 && (
             <div className="flex flex-wrap gap-1.5">
-              {post.tags.map((tag) => (
-                <span key={tag} className="rounded bg-slate-200 px-2 py-1 text-[10px] text-slate-600">
+              {post.tags.map((tag, ti) => (
+                <span key={tag} className="rounded-full px-2.5 py-1 text-[11px] font-semibold" style={{ background: fun(ti).bg, color: fun(ti).text }}>
                   {tag}
                 </span>
               ))}
             </div>
           )}
 
-          <h1 className="mt-4 text-3xl font-bold text-ink sm:text-4xl">{post.title}</h1>
+          <h1 className="mt-4 text-3xl font-bold leading-tight text-ink [overflow-wrap:anywhere] sm:text-4xl">{post.title}</h1>
+          <span className="fun-bar !mx-0" />
 
-          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-slate-500">
-            <span className="flex items-center gap-1.5">
+          <div className="mt-4 flex flex-wrap items-center gap-2 text-xs font-semibold">
+            <span className="flex items-center gap-1.5 rounded-full px-3 py-1" style={{ background: PALETTE.violet.bg, color: PALETTE.violet.fg }}>
               <User size={13} /> {post.author}
             </span>
-            <span className="flex items-center gap-1.5">
+            <span className="flex items-center gap-1.5 rounded-full px-3 py-1" style={{ background: PALETTE.pink.bg, color: '#be185d' }}>
               <Calendar size={13} /> {formatDate(post.date)}
             </span>
           </div>
@@ -72,7 +74,7 @@ export default function BlogPostPage() {
             />
           )}
 
-          <div className="prose mt-8 max-w-none space-y-4 text-sm leading-relaxed text-slate-700 sm:text-base">
+          <div className="prose mt-8 max-w-none space-y-4 rounded-3xl bg-white/85 p-5 text-sm leading-relaxed text-slate-700 shadow-card ring-1 ring-sky-100 [overflow-wrap:anywhere] sm:p-8 sm:text-base">
             {post.content.split('\n').filter(Boolean).map((para, i) => (
               <p key={i}>{para}</p>
             ))}

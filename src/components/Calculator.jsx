@@ -11,6 +11,7 @@ export default function Calculator() {
         <div className="mx-auto max-w-2xl text-center">
           <span className="section-eyebrow">{calculator.eyebrow}</span>
           <h2 className="mt-5 text-3xl font-bold text-ink sm:text-4xl">{calculator.title}</h2>
+          <span className="fun-bar" />
           <p className="mt-4 text-slate-600">{calculator.description}</p>
         </div>
 

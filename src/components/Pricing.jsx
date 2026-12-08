@@ -60,8 +60,8 @@ export default function Pricing() {
         )}
 
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {category.tiers.map((tier) => (
-            <PricingCard key={tier.id} tier={tier} onSelect={setSelectedTier} />
+          {category.tiers.map((tier, i) => (
+            <PricingCard key={tier.id} tier={tier} index={i} onSelect={setSelectedTier} />
           ))}
         </div>
 
