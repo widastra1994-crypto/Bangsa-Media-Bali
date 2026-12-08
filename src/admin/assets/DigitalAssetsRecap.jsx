@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { CalendarCheck, FilePlus2, Pencil, Plus, Search } from 'lucide-react'
+import { BellRing, CalendarCheck, CalendarDays, FilePlus2, Globe, History, List, Pencil, Plus, Receipt, Search, Store, TrendingUp, Users } from 'lucide-react'
 import { supabase } from '../../lib/supabaseClient'
 import { exportToCsv } from '../accounting/csvExport'
-import { ErrorNote, PageHeader, StatCard } from '../ledger/LedgerUI'
+import { ErrorNote, PageHeader, PillTabs, StatCard } from '../ledger/LedgerUI'
 import { useUserRole } from '../useUserRole'
 import AssetForm from './AssetForm'
 import RenewalDialog from './RenewalDialog'
@@ -18,12 +18,12 @@ const ASSET_SELECT =
   'acc_invoices(id, invoice_number, status, total_amount, paid_amount, pph23_amount, due_date, public_token))'
 
 const TABS = [
-  { id: 'list', label: 'Daftar Aset' },
-  { id: 'client', label: 'Per Klien' },
-  { id: 'vendor', label: 'Per Vendor' },
-  { id: 'calendar', label: 'Kalender' },
-  { id: 'history', label: 'Riwayat Perpanjangan' },
-  { id: 'settings', label: 'Pengaturan Pengingat' },
+  { id: 'list', label: 'Daftar Aset', icon: List, color: 'sky' },
+  { id: 'client', label: 'Per Klien', icon: Users, color: 'violet' },
+  { id: 'vendor', label: 'Per Vendor', icon: Store, color: 'amber' },
+  { id: 'calendar', label: 'Kalender', icon: CalendarDays, color: 'pink' },
+  { id: 'history', label: 'Riwayat', icon: History, color: 'emerald' },
+  { id: 'settings', label: 'Pengingat', icon: BellRing, color: 'orange' },
 ]
 
 const UPTIME = { up: ['Online', 'text-emerald-400'], down: ['Down', 'text-red-400'], degraded: ['Lambat', 'text-amber-400'] }
@@ -154,32 +154,21 @@ export default function DigitalAssetsRecap() {
       {notice && <p className="mt-3 text-xs text-cyan-300">{notice}</p>}
 
       <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-5">
-        <StatCard label="Aset aktif" value={stats.live} />
+        <StatCard label="Aset aktif" value={stats.live} icon={Globe} />
         <StatCard
           label="Habis ≤ 30 hari"
           value={stats.d30}
           tone={stats.overdue > 0 ? 'bad' : stats.d30 > 0 ? 'warn' : 'default'}
           hint={`${stats.d60} aset ≤ 60 hari · ${stats.d90} ≤ 90 hari${stats.overdue ? ` · ${stats.overdue} lewat` : ''}`}
         />
-        <StatCard label="Tagihan perpanjangan / tahun" value={idr(stats.revenue)} tone="good" />
-        <StatCard label="Modal ke vendor / tahun" value={idr(stats.cost)} />
+        <StatCard label="Tagihan perpanjangan / tahun" value={idr(stats.revenue)} tone="good" icon={Receipt} />
+        <StatCard label="Modal ke vendor / tahun" value={idr(stats.cost)} tone="info" icon={Store} />
         <div className="col-span-2 lg:col-span-1">
-          <StatCard label="Margin / tahun" value={idr(stats.revenue - stats.cost)} tone={stats.revenue - stats.cost >= 0 ? 'good' : 'bad'} />
+          <StatCard label="Margin / tahun" value={idr(stats.revenue - stats.cost)} tone={stats.revenue - stats.cost >= 0 ? 'teal' : 'bad'} icon={TrendingUp} />
         </div>
       </div>
 
-      <div className="mt-5 flex flex-wrap gap-1 border-b border-white/10">
-        {TABS.filter((t) => t.id !== 'settings' || role !== 'viewer').map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            onClick={() => setTab(t.id)}
-            className={`-mb-px border-b-2 px-3 py-2 text-xs font-semibold ${tab === t.id ? 'border-gold text-white' : 'border-transparent text-slate-500 hover:text-slate-300'}`}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
+      <PillTabs tabs={TABS.filter((t) => t.id !== 'settings' || role !== 'viewer')} value={tab} onChange={setTab} />
 
       {loading && <p className="mt-4 text-sm text-slate-400">Memuat...</p>}
 

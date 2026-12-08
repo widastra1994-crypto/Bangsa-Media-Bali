@@ -1,5 +1,6 @@
 import { ChevronLeft, ChevronRight, Download, Printer } from 'lucide-react'
 import { monthLabel, shiftMonth } from './ledgerUtils'
+import { PALETTE, chipVars } from '../tabColors'
 
 export function PageHeader({ title, description, onExport, exportDisabled, printable, children }) {
   return (
@@ -39,18 +40,52 @@ export function MonthPicker({ value, onChange }) {
   )
 }
 
-export function StatCard({ label, value, tone = 'default', hint }) {
-  const tones = {
-    default: 'border-white/10 bg-white/5 text-white',
-    good: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300',
-    bad: 'border-red-500/30 bg-red-500/10 text-red-300',
-    warn: 'border-amber-500/30 bg-amber-500/10 text-amber-300',
-  }
+const TONE_COLOR = { default: 'sky', good: 'emerald', bad: 'rose', warn: 'amber', info: 'violet', pink: 'pink', indigo: 'indigo', teal: 'teal' }
+
+// Kartu angka berwarna. tone: default | good | bad | warn | info | pink | indigo | teal
+export function StatCard({ label, value, tone = 'default', hint, icon: Icon }) {
+  const c = PALETTE[TONE_COLOR[tone] || tone] || PALETTE.sky
   return (
-    <div className={`rounded-2xl border p-4 ${tones[tone]}`}>
-      <p className="text-xs text-slate-400">{label}</p>
-      <p className="mt-1 text-lg font-bold">{value}</p>
-      {hint && <p className="mt-0.5 text-[11px] text-slate-500">{hint}</p>}
+    <div className="adm-stat" style={chipVars(c)}>
+      <div className="flex items-start gap-2">
+        {Icon && (
+          <span className="adm-chip h-7 w-7">
+            <Icon size={15} />
+          </span>
+        )}
+        <p className="min-w-0 text-[12px] font-medium leading-snug text-slate-500">{label}</p>
+      </div>
+      <p className="adm-stat-value mt-1.5" style={{ color: tone === 'default' ? 'var(--ink)' : c.fg }}>
+        {value}
+      </p>
+      {hint && <p className="mt-0.5 text-[11px] leading-snug text-slate-500">{hint}</p>}
+    </div>
+  )
+}
+
+// Tab berbentuk pil berwarna, bisa digeser ke samping di HP (tidak bertumpuk).
+export function PillTabs({ tabs, value, onChange, className = 'mt-5' }) {
+  return (
+    <div className={`-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${className}`} role="tablist">
+      {tabs.map((t) => {
+        const c = PALETTE[t.color] || PALETTE.sky
+        const active = value === t.id
+        const Icon = t.icon
+        return (
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            aria-selected={active}
+            onClick={() => onChange(t.id)}
+            className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-semibold transition"
+            style={active ? { background: c.fg, borderColor: c.fg, color: '#fff', boxShadow: `0 6px 14px -8px ${c.fg}` } : { background: c.bg, borderColor: 'transparent', color: c.fg }}
+          >
+            {Icon && <Icon size={13} />}
+            {t.label}
+          </button>
+        )
+      })}
     </div>
   )
 }

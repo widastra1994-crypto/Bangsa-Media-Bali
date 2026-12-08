@@ -2,17 +2,21 @@ import { useEffect, useMemo, useState } from 'react'
 import { Briefcase, Coins, TrendingDown, TrendingUp, Wallet } from 'lucide-react'
 import { supabase } from '../../lib/supabaseClient'
 import { invoiceOutstanding } from '../../lib/invoiceUtils'
+import { PALETTE, chipVars } from '../tabColors'
 
 const idr = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n || 0)
 
-function StatCard({ icon: Icon, label, value, accent }) {
+function StatCard({ icon: Icon, label, value, color }) {
+  const c = PALETTE[color]
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-      <div className={`mb-3 flex h-9 w-9 items-center justify-center rounded-xl ${accent}`}>
+    <div className="adm-stat" style={chipVars(c)}>
+      <span className="adm-chip mb-3 h-9 w-9">
         <Icon size={18} />
-      </div>
-      <p className="text-xl font-bold text-white">{value}</p>
-      <p className="mt-1 text-xs text-slate-400">{label}</p>
+      </span>
+      <p className="adm-stat-value" style={{ color: c.fg }}>
+        {value}
+      </p>
+      <p className="mt-1 text-[12px] leading-snug text-slate-500">{label}</p>
     </div>
   )
 }
@@ -66,17 +70,17 @@ export default function AccountingDashboard() {
       {loading ? (
         <p className="mt-6 text-sm text-slate-400">Memuat data...</p>
       ) : (
-        <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-3">
-          <StatCard icon={TrendingUp} label="Kas Masuk Bulan Ini" value={idr(stats.kasMasukBulanIni)} accent="bg-emerald-500/15 text-emerald-300" />
-          <StatCard icon={TrendingDown} label="Beban Bulan Ini" value={idr(stats.bebanBulanIni)} accent="bg-red-500/15 text-red-300" />
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+          <StatCard icon={TrendingUp} label="Kas Masuk Bulan Ini" value={idr(stats.kasMasukBulanIni)} color="emerald" />
+          <StatCard icon={TrendingDown} label="Beban Bulan Ini" value={idr(stats.bebanBulanIni)} color="rose" />
           <StatCard
             icon={Coins}
             label="Laba Bersih Bulan Ini (Cash-Basis)"
             value={idr(stats.labaBersihBulanIni)}
-            accent={stats.labaBersihBulanIni >= 0 ? 'bg-gold/15 text-gold-soft' : 'bg-red-500/15 text-red-300'}
+            color={stats.labaBersihBulanIni >= 0 ? 'violet' : 'rose'}
           />
-          <StatCard icon={Wallet} label="Sisa Piutang Belum Lunas" value={idr(stats.piutang)} accent="bg-amber-500/15 text-amber-300" />
-          <StatCard icon={Briefcase} label="Proyek Aktif" value={stats.proyekAktif} accent="bg-cyan-500/15 text-cyan-300" />
+          <StatCard icon={Wallet} label="Sisa Piutang Belum Lunas" value={idr(stats.piutang)} color="amber" />
+          <StatCard icon={Briefcase} label="Proyek Aktif" value={stats.proyekAktif} color="sky" />
         </div>
       )}
 

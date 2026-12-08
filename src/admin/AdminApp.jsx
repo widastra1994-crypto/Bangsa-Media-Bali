@@ -55,6 +55,7 @@ import GlobalSearch from './GlobalSearch'
 import NotificationCenter from './NotificationCenter'
 import InstallApp from '../components/InstallApp'
 import PushToggle from '../components/PushToggle'
+import { tabChip } from './tabColors'
 
 // Daftar menu, label, ikon & batas role ada di menuConfig.js; di sini hanya
 // pemetaan id menu -> komponen halamannya.
@@ -139,8 +140,10 @@ function SidebarNav({ visibleGroups, currentTabId, onSelect, collapsed, onToggle
                   const active = currentTabId === tab.id
                   return (
                     <li key={tab.id}>
-                      <button type="button" onClick={() => onSelect(tab.id)} aria-current={active ? 'page' : undefined} className="adm-nav-item">
-                        <TabIcon size={17} className="adm-nav-icon shrink-0" />
+                      <button type="button" onClick={() => onSelect(tab.id)} aria-current={active ? 'page' : undefined} className="adm-nav-item" style={tabChip(tab.id)}>
+                        <span className="adm-chip">
+                          <TabIcon size={15} />
+                        </span>
                         <span className="truncate">{tab.label}</span>
                       </button>
                     </li>
@@ -151,6 +154,52 @@ function SidebarNav({ visibleGroups, currentTabId, onSelect, collapsed, onToggle
           </div>
         )
       })}
+    </nav>
+  )
+}
+
+// Bilah menu bawah di HP: 4 menu favorit + tombol "Menu" untuk semua menu.
+const FAVORITE_TABS = ['acc-dashboard', 'acc-invoices', 'acc-projects', 'acc-quotations', 'acc-assets', 'acc-transaction', 'my-payslips', 'analytics']
+function MobileTabBar({ visibleTabs, currentTabId, onSelect, onMenu }) {
+  const favs = FAVORITE_TABS.map((id) => visibleTabs.find((t) => t.id === id)).filter(Boolean).slice(0, 4)
+  if (!visibleTabs.length) return null
+  const SHORT = { 'acc-dashboard': 'Beranda', 'acc-invoices': 'Invoice', 'acc-projects': 'Proyek', 'acc-quotations': 'Penawaran', 'acc-assets': 'Aset', 'acc-transaction': 'Transaksi', 'my-payslips': 'Slip Gaji', analytics: 'Analitik' }
+  const inFavs = favs.some((t) => t.id === currentTabId)
+  return (
+    <nav className="adm-tabbar fixed inset-x-0 bottom-0 z-40 lg:hidden" aria-label="Menu cepat">
+      <div className="mx-auto flex max-w-md items-stretch justify-around px-1 pt-1.5">
+        {favs.map((t) => {
+          const Icon = t.icon
+          const active = t.id === currentTabId
+          return (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => onSelect(t.id)}
+              aria-current={active ? 'page' : undefined}
+              className="flex min-w-0 flex-1 flex-col items-center gap-0.5 pb-1.5"
+              style={tabChip(t.id)}
+            >
+              <span className="adm-chip">
+                <Icon size={17} />
+              </span>
+              <span className={`truncate text-[10.5px] ${active ? 'font-semibold text-[color:var(--ink)]' : 'font-medium text-[color:var(--muted)]'}`}>{SHORT[t.id] || t.label}</span>
+            </button>
+          )
+        })}
+        <button
+          type="button"
+          onClick={onMenu}
+          aria-current={!inFavs ? 'page' : undefined}
+          className="flex min-w-0 flex-1 flex-col items-center gap-0.5 pb-1.5"
+          style={tabChip(inFavs ? 'menu' : currentTabId)}
+        >
+          <span className="adm-chip">
+            <Menu size={17} />
+          </span>
+          <span className={`truncate text-[10.5px] ${!inFavs ? 'font-semibold text-[color:var(--ink)]' : 'font-medium text-[color:var(--muted)]'}`}>Menu</span>
+        </button>
+      </div>
     </nav>
   )
 }
@@ -350,7 +399,10 @@ export default function AdminApp() {
                 <span className="truncate text-[color:var(--muted)]">{currentGroup?.group}</span>
                 <ChevronRight size={14} className="shrink-0 text-[color:var(--faint)]" />
                 <span className="flex items-center gap-1.5 truncate font-medium text-[color:var(--ink)]">
-                  <currentTab.icon size={15} className="shrink-0 text-[color:var(--accent)]" /> {currentTab.label}
+                  <span className="adm-chip h-6 w-6 !rounded-lg" style={tabChip(currentTab.id)}>
+                    <currentTab.icon size={13} />
+                  </span>
+                  {currentTab.label}
                 </span>
               </nav>
             )}
@@ -364,16 +416,20 @@ export default function AdminApp() {
           </div>
         </header>
 
-        <main className="admin-content mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 sm:px-6 lg:px-8">
-          <div className="mb-4 space-y-3 empty:hidden">
-            <div className="lg:hidden empty:hidden">
-              <InstallApp variant="banner" />
-            </div>
+        <main className="admin-content mx-auto w-full max-w-[1400px] flex-1 px-3 pb-28 pt-4 sm:px-6 sm:py-6 lg:px-8 lg:pb-6">
+          <div className="mb-3 empty:hidden lg:hidden">
+            <InstallApp variant="banner" />
+          </div>
+          <div className="mb-3 empty:hidden">
             <PushToggle variant="banner" />
           </div>
           {currentTab && (
-            <p className="mb-3 flex items-center gap-2 text-[13px] font-medium text-[color:var(--muted)] sm:hidden">
-              <currentTab.icon size={15} className="text-[color:var(--accent)]" /> {currentTab.label}
+            <p className="mb-3 flex items-center gap-2.5 text-[14px] font-semibold text-[color:var(--ink)] sm:hidden">
+              <span className="adm-chip h-8 w-8" style={tabChip(currentTab.id)}>
+                <currentTab.icon size={16} />
+              </span>
+              <span className="min-w-0 truncate">{currentTab.label}</span>
+              <span className="ml-auto truncate text-[11px] font-medium text-[color:var(--muted)]">{currentGroup?.group}</span>
             </p>
           )}
           <div className="glass-panel min-h-[70vh] rounded-2xl p-5 sm:p-6 lg:p-7">
@@ -388,6 +444,8 @@ export default function AdminApp() {
           </div>
         </main>
       </div>
+
+      <MobileTabBar visibleTabs={visibleTabs} currentTabId={currentTabId} onSelect={selectTab} onMenu={() => setMobileMenuOpen(true)} />
     </div>
   )
 }
