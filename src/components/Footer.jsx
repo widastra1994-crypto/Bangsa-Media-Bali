@@ -7,7 +7,8 @@ export default function Footer() {
   const { footer, nav, contact, services } = content
 
   return (
-    <footer className="border-t border-slate-200 bg-white pb-12 pt-16 text-sm text-slate-600">
+    <footer className="relative border-t border-slate-200 bg-white pb-12 pt-16 text-sm text-slate-600">
+      <span className="absolute inset-x-0 top-0 h-1.5" style={{ background: 'linear-gradient(90deg,#1d6fe0,#7446d8,#d63a7c,#e05a12,#e8a400,#0c9467,#0789cc)' }} />
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="grid grid-cols-1 gap-10 border-b border-slate-200 pb-12 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -15,10 +16,10 @@ export default function Footer() {
             <p className="mb-6 max-w-sm text-xs leading-relaxed text-slate-600">{footer.tagline}</p>
             <div className="space-y-1.5 text-xs text-slate-600">
               <div className="flex items-center gap-2">
-                <MapPin size={16} className="text-cyan-royal" /> {contact.address}
+                <MapPin size={16} className="shrink-0 text-pink-500" /> {contact.address}
               </div>
               <div className="flex items-center gap-2">
-                <Mail size={16} className="text-cyan-royal" /> {contact.email}
+                <Mail size={16} className="shrink-0 text-sky-600" /> {contact.email}
               </div>
             </div>
           </div>

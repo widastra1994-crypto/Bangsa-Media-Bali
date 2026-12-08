@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Quote, Star } from 'lucide-react'
 import { useDisplayContent } from '../context/LanguageContext'
+import { fun } from '../lib/funColors'
 
 const AVATAR_COLORS = [
   'from-cyan-500 to-blue-600',
@@ -42,6 +43,7 @@ export default function Testimonials() {
         <div className="mx-auto max-w-2xl text-center">
           <span className="section-eyebrow">{testimonials.eyebrow}</span>
           <h2 className="mt-5 text-3xl font-bold text-ink sm:text-4xl">{testimonials.title}</h2>
+          <span className="fun-bar" />
           <p className="mt-4 text-slate-600">{testimonials.description}</p>
         </div>
 
@@ -49,12 +51,14 @@ export default function Testimonials() {
           {testimonials.items.map((t, index) => (
             <div
               key={t.id}
-              className="relative flex flex-col rounded-2xl border border-sky-100 bg-white/80 p-6 shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/50"
+              className="relative flex flex-col overflow-hidden rounded-2xl border border-sky-100 bg-white/80 p-6 shadow-card transition-all duration-300 hover:-translate-y-1.5"
+              style={{ background: `linear-gradient(160deg, ${fun(index + 1).bg}aa, #ffffff 60%)` }}
             >
-              <Quote className="absolute right-5 top-5 text-gold/30" size={36} />
+              <span className="absolute inset-x-0 top-0 h-1.5" style={{ background: fun(index + 1).fg }} />
+              <Quote className="absolute right-5 top-5 opacity-30" size={36} style={{ color: fun(index + 1).fg }} />
               <div className="flex items-center gap-0.5">
                 {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} size={14} className={i < (t.rating || 5) ? 'fill-gold text-gold' : 'text-slate-300'} />
+                  <Star key={i} size={14} className={i < (t.rating || 5) ? 'fill-amber-400 text-amber-400' : 'text-slate-300'} />
                 ))}
               </div>
               <p className="relative z-10 mt-4 flex-1 text-sm leading-relaxed text-slate-600">"{t.text}"</p>

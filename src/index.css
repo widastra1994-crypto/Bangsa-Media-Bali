@@ -27,7 +27,12 @@
     @apply border border-gold/50;
   }
   .section-eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/80 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-gold-deep shadow-sm;
+    @apply inline-flex max-w-full items-center gap-2 rounded-full border border-violet-200 bg-gradient-to-r from-sky-50 via-violet-50 to-pink-50 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-violet-700 shadow-sm sm:px-4 sm:text-xs sm:tracking-[0.18em];
+  }
+  /* Garis pelangi kecil di bawah judul bagian */
+  .fun-bar {
+    @apply mx-auto mt-4 block h-1.5 w-16 rounded-full;
+    background: linear-gradient(90deg, #1d6fe0, #7446d8, #d63a7c, #e05a12, #e8a400, #0c9467);
   }
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-ebtblue to-cyan-royal px-6 py-3 text-sm font-semibold text-white shadow-blue-glow transition-transform duration-300 hover:scale-[1.03] hover:shadow-[0_0_45px_-8px_rgba(67,100,247,0.75)] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70;

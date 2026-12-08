@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Globe } from 'lucide-react'
 import { useDisplayContent } from '../context/LanguageContext'
+import { fun } from '../lib/funColors'
 
 const BANNER_GRADIENT = {
   Website: 'from-ebtblue via-blue-600 to-cyan-royal',
@@ -38,20 +39,22 @@ export default function Portfolio() {
         <div className="mx-auto max-w-2xl text-center">
           <span className="section-eyebrow">{portfolio.eyebrow}</span>
           <h2 className="mt-5 text-3xl font-bold text-ink sm:text-4xl">{portfolio.title}</h2>
+          <span className="fun-bar" />
           <p className="mt-4 text-slate-600">{portfolio.description}</p>
         </div>
 
         <div className="mt-10 flex flex-wrap justify-center gap-3">
-          {portfolio.categories.map((cat) => (
+          {portfolio.categories.map((cat, i) => (
             <button
               type="button"
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`rounded-full border px-5 py-2 text-xs font-semibold uppercase tracking-wide transition-colors ${
+              className="rounded-full border px-5 py-2 text-xs font-semibold uppercase tracking-wide transition-all hover:-translate-y-0.5"
+              style={
                 activeCategory === cat
-                  ? 'border-gold bg-gold/15 text-gold-deep'
-                  : 'border-slate-200 bg-white/70 text-slate-600 hover:border-sky-300 hover:text-ink'
-              }`}
+                  ? { background: fun(i).solid, borderColor: fun(i).solid, color: '#fff' }
+                  : { background: fun(i).bg, borderColor: 'transparent', color: fun(i).text }
+              }
             >
               {cat}
             </button>
@@ -106,7 +109,7 @@ export default function Portfolio() {
                 {item.tags?.filter(Boolean).length > 0 && (
                   <div className="mb-4 flex flex-wrap gap-2">
                     {item.tags.filter(Boolean).map((tag) => (
-                      <span key={tag} className="rounded bg-sky-50 px-2 py-1 text-[10px] text-slate-600">
+                      <span key={tag} className="rounded-full px-2.5 py-1 text-[10px] font-semibold" style={{ background: fun(item.tags.indexOf(tag) + 1).bg, color: fun(item.tags.indexOf(tag) + 1).text }}>
                         {tag}
                       </span>
                     ))}

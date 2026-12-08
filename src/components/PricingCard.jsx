@@ -37,8 +37,8 @@ export default function PricingCard({ tier, onSelect }) {
             </span>
           </div>
         )}
-        <div className="flex items-baseline gap-1">
-          <span className="text-3xl font-extrabold text-ink">{idr(tier.price)}</span>
+        <div className="flex flex-wrap items-baseline gap-x-1">
+          <span className="font-extrabold tabular-nums text-ink [overflow-wrap:anywhere]" style={{ fontSize: 'clamp(1.5rem, 6.5vw, 1.875rem)' }}>{idr(tier.price)}</span>
           <span className="text-xs text-slate-600">{tier.billingNote}</span>
         </div>
       </div>
@@ -56,7 +56,7 @@ export default function PricingCard({ tier, onSelect }) {
       <ul className="mt-6 space-y-2.5 border-t border-slate-200 pt-5 text-xs text-slate-600">
         {tier.features.map((feature) => (
           <li key={feature} className="flex items-start gap-2">
-            <Check size={14} className="mt-0.5 shrink-0 text-cyan-royal" />
+            <Check size={14} className="mt-0.5 shrink-0 text-emerald-500" />
             {feature}
           </li>
         ))}

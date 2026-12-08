@@ -1,5 +1,6 @@
 import { useDisplayContent } from '../context/LanguageContext'
 import MascotIcon from './MascotIcon'
+import { fun } from '../lib/funColors'
 
 export default function About() {
   const { content } = useDisplayContent()
@@ -11,6 +12,7 @@ export default function About() {
         <div className="order-2 lg:order-1">
           <span className="section-eyebrow">{about.eyebrow}</span>
           <h2 className="mt-5 text-3xl font-bold text-ink sm:text-4xl">{about.title}</h2>
+          <span className="fun-bar !mx-0" />
           <div className="mt-5 space-y-4">
             {about.paragraphs.map((p, i) => (
               <p key={i} className="text-slate-600">
@@ -20,9 +22,15 @@ export default function About() {
           </div>
 
           <div className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-4">
-            {about.stats.map((stat) => (
-              <div key={stat.label} className="rounded-xl border border-sky-100 bg-white/80 px-4 py-4 shadow-card text-center">
-                <p className="text-xl font-bold text-gold-deep">{stat.value}</p>
+            {about.stats.map((stat, i) => (
+              <div
+                key={stat.label}
+                className="rounded-2xl border px-3 py-4 text-center shadow-card"
+                style={{ background: `linear-gradient(140deg, ${fun(i + 3).bg}, #ffffff 90%)`, borderColor: fun(i + 3).bg }}
+              >
+                <p className="text-xl font-bold tabular-nums [overflow-wrap:anywhere]" style={{ color: fun(i + 3).fg }}>
+                  {stat.value}
+                </p>
                 <p className="mt-1 text-[11px] uppercase tracking-wide text-slate-500">{stat.label}</p>
               </div>
             ))}
